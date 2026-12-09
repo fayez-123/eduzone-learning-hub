@@ -19,7 +19,6 @@ export function CourseCard({ course, index = 0, dark = false }: { course: Course
   const [imageFailed, setImageFailed] = useState(false);
   return (
     <motion.article
-      data-mascot-ledge="1"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
