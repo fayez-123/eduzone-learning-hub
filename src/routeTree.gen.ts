@@ -25,6 +25,7 @@ import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
+import { Route as ApiSetupAdminRouteImport } from './routes/api/setup/admin'
 import { Route as ApiSetupMigrateRouteImport } from './routes/api/setup/migrate'
 
 const IndexRoute = IndexRouteImport.update({
@@ -107,6 +108,11 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
   path: '/courses/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSetupAdminRoute = ApiSetupAdminRouteImport.update({
+  id: '/api/setup/admin',
+  path: '/api/setup/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSetupMigrateRoute = ApiSetupMigrateRouteImport.update({
   id: '/api/setup/migrate',
   path: '/api/setup/migrate',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
+  '/api/setup/admin': typeof ApiSetupAdminRoute
   '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRoutesByTo {
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses': typeof CoursesIndexRoute
+  '/api/setup/admin': typeof ApiSetupAdminRoute
   '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRoutesById {
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
+  '/api/setup/admin': typeof ApiSetupAdminRoute
   '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRouteTypes {
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/technology'
     | '/courses/$slug'
     | '/courses/'
+    | '/api/setup/admin'
     | '/api/setup/migrate'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/technology'
     | '/courses/$slug'
     | '/courses'
+    | '/api/setup/admin'
     | '/api/setup/migrate'
   id:
     | '__root__'
@@ -228,6 +239,7 @@ export interface FileRouteTypes {
     | '/technology'
     | '/courses/$slug'
     | '/courses/'
+    | '/api/setup/admin'
     | '/api/setup/migrate'
   fileRoutesById: FileRoutesById
 }
@@ -248,6 +260,7 @@ export interface RootRouteChildren {
   TechnologyRoute: typeof TechnologyRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
+  ApiSetupAdminRoute: typeof ApiSetupAdminRoute
   ApiSetupMigrateRoute: typeof ApiSetupMigrateRoute
 }
 
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/setup/admin': {
+      id: '/api/setup/admin'
+      path: '/api/setup/admin'
+      fullPath: '/api/setup/admin'
+      preLoaderRoute: typeof ApiSetupAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/setup/migrate': {
       id: '/api/setup/migrate'
       path: '/api/setup/migrate'
@@ -392,6 +412,7 @@ const rootRouteChildren: RootRouteChildren = {
   TechnologyRoute: TechnologyRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   CoursesIndexRoute: CoursesIndexRoute,
+  ApiSetupAdminRoute: ApiSetupAdminRoute,
   ApiSetupMigrateRoute: ApiSetupMigrateRoute,
 }
 export const routeTree = rootRouteImport
