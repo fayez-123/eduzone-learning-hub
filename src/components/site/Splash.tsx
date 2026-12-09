@@ -53,6 +53,12 @@ export function SplashScreen() {
     if ((!loading && minElapsed) || timedOut) setVisible(false);
   }, [loading, minElapsed, timedOut]);
 
+  useEffect(() => {
+    if (visible) return;
+    document.documentElement.dataset["splash"] = "done";
+    window.dispatchEvent(new Event("ez:splash-done"));
+  }, [visible]);
+
   return (
     <AnimatePresence>
       {visible && (

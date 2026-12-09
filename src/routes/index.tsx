@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { categoriesQuery, coursesQuery, offersQuery, settingsQuery, testimonialsQuery } from "@/lib/queries";
 import { pick, useLang, type TKey } from "@/lib/i18n";
-import { Reveal, SectionTitle } from "@/components/site/Reveal";
+import { Reveal, SectionTitle, WordsReveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { CourseCard, CourseCardSkeleton } from "@/components/site/CourseCard";
 import { OfferCard } from "@/components/site/OfferCard";
@@ -61,9 +61,14 @@ function Hero() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Badge variant="outline" className="glass gap-1.5 rounded-full px-4 py-1.5 text-sm"><Sparkles className="h-3.5 w-3.5 text-primary" />{t("hero_badge")}</Badge>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="mt-6 text-4xl font-extrabold leading-[1.15] sm:text-5xl lg:text-6xl">
-            <span className="text-gradient-gold">{pick(s, "hero_title", lang) || t("final_title")}</span>
-          </motion.h1>
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.15] sm:text-5xl lg:text-6xl">
+            <WordsReveal
+              text={pick(s, "hero_title", lang) || t("final_title")}
+              wordClassName="text-gradient-gold"
+              delay={0.15}
+              stagger={0.1}
+            />
+          </h1>
           <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {pick(s, "hero_desc", lang)}
           </motion.p>
