@@ -168,3 +168,41 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* Slow drifting gold glow behind the hero */
+.ez-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.ez-glow-a {
+  width: 54vw;
+  height: 54vw;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, hsl(42 88% 55% / 0.34), transparent 68%);
+  animation: ez-drift-a 19s ease-in-out infinite alternate;
+}
+.ez-glow-b {
+  width: 44vw;
+  height: 44vw;
+  bottom: -18%;
+  left: -6%;
+  background: radial-gradient(circle, hsl(196 85% 60% / 0.24), transparent 70%);
+  animation: ez-drift-b 23s ease-in-out infinite alternate;
+}
+@keyframes ez-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(-6vw, 4vh, 0) scale(1.12); opacity: 0.9; }
+  100% { transform: translate3d(3vw, 7vh, 0) scale(1.02); opacity: 0.65; }
+}
+@keyframes ez-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate3d(5vw, -5vh, 0) scale(1.14); opacity: 0.85; }
+  100% { transform: translate3d(-3vw, -2vh, 0) scale(1.04); opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-glow { animation: none !important; }
+}

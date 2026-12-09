@@ -17,7 +17,14 @@ export function SectionTitle({ title, sub, center = true }: { title: string; sub
   return (
     <Reveal className={center ? "text-center mx-auto max-w-2xl mb-12" : "mb-10"}>
       <h2 className="text-3xl md:text-4xl font-bold">{title}</h2>
-      <div className={`mt-3 h-1 w-16 rounded-full bg-gradient-gold ${center ? "mx-auto" : ""}`} />
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: center ? "center" : "left" }}
+        className={`mt-3 h-1 w-16 rounded-full bg-gradient-gold ${center ? "mx-auto" : ""}`}
+      />
       {sub && <p className="mt-4 text-muted-foreground">{sub}</p>}
     </Reveal>
   );

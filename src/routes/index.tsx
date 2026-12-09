@@ -53,6 +53,10 @@ function Hero() {
       <div className="absolute inset-0 bg-hero" />
       <motion.div style={{ y: y1 }} className="absolute -top-32 end-[-10%] h-[520px] w-[520px] rounded-full bg-primary/20 blur-3xl" />
       <motion.div style={{ y: y2 }} className="absolute bottom-[-20%] start-[-10%] h-[420px] w-[420px] rounded-full bg-chart-2/20 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="ez-glow ez-glow-a" />
+        <div className="ez-glow ez-glow-b" />
+      </div>
       <div className="relative container mx-auto grid items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-2">
         <div>
           {banner ? (

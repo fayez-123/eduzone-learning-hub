@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Eye, MapPin, Navigation, Sparkles, Target } from "lucide-react";
@@ -48,7 +49,13 @@ function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <Reveal>
             <h2 className="text-2xl font-bold">{t("about_identity")}</h2>
-            <div className="mt-3 h-1 w-16 rounded-full bg-gradient-gold" />
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3 h-1 w-16 rounded-full bg-gradient-gold"
+            />
             <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{pick(s, "about", lang)}</p>
           </Reveal>
           <Reveal delay={0.1}>
