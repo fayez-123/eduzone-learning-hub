@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/site/fields";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
@@ -109,11 +110,11 @@ function SignupPage() {
           <Input dir="ltr" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
         </Field>
         <Field label={t("f_password")} required error={errors["password"]}>
-          <Input dir="ltr" type="password" value={form.password} onChange={set("password")} autoComplete="new-password" />
+          <PasswordInput dir="ltr" value={form.password} onChange={set("password")} autoComplete="new-password" />
         </Field>
         <p className="-mt-2 text-xs text-muted-foreground">{t("password_rule")}</p>
         <Field label={t("f_confirm_password")} required error={errors["confirm"]}>
-          <Input dir="ltr" type="password" value={form.confirm} onChange={set("confirm")} autoComplete="new-password" />
+          <PasswordInput dir="ltr" value={form.confirm} onChange={set("confirm")} autoComplete="new-password" />
         </Field>
         {errors["form"] ? <p className="text-sm text-destructive">{errors["form"]}</p> : null}
         <Button type="submit" size="lg" disabled={busy} className="w-full bg-gradient-gold text-primary-foreground hover:opacity-90">

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/site/fields";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { PasswordInput } from "@/components/ui/password-input";
 import { bootstrapAdmin } from "@/lib/admin-setup.functions";
 import { useLang } from "@/lib/i18n";
 
@@ -116,10 +117,10 @@ function AdminSetupPage() {
             </Field>
             <p className="-mt-2 text-xs text-muted-foreground sm:col-span-2">{t("setup_username_hint")}</p>
             <Field label={t("f_password")} required>
-              <Input dir="ltr" type="password" value={form.password} onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))} autoComplete="new-password" />
+              <PasswordInput dir="ltr" value={form.password} onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))} autoComplete="new-password" />
             </Field>
             <Field label={t("f_confirm_password")} required>
-              <Input dir="ltr" type="password" value={form.confirm} onChange={(e) => setForm((p) => ({ ...p, confirm: e.target.value }))} autoComplete="new-password" />
+              <PasswordInput dir="ltr" value={form.confirm} onChange={(e) => setForm((p) => ({ ...p, confirm: e.target.value }))} autoComplete="new-password" />
             </Field>
             {error ? <p className="text-sm text-destructive sm:col-span-2">{error}</p> : null}
             <Button type="submit" disabled={busy} className="sm:col-span-2 bg-gradient-gold text-primary-foreground hover:opacity-90">

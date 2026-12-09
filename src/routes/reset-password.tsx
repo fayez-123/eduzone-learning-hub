@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/site/fields";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
@@ -95,11 +96,11 @@ function ResetPasswordPage() {
     <AuthShell title={t("reset_title")} subtitle={forced ? t("forced_password_note") : t("auth_sub")}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         <Field label={t("f_new_password")} required>
-          <Input dir="ltr" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordInput dir="ltr" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
         <p className="-mt-2 text-xs text-muted-foreground">{t("password_rule")}</p>
         <Field label={t("f_confirm_password")} required>
-          <Input dir="ltr" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+          <PasswordInput dir="ltr" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         </Field>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <Button type="submit" size="lg" disabled={busy} className="w-full bg-gradient-gold text-primary-foreground hover:opacity-90">
