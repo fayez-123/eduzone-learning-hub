@@ -64,6 +64,19 @@ export const courseQuery = (slug: string) =>
     },
   });
 
+/** Every course, active or not — for the admin dashboard only. */
+export const adminCoursesQuery = queryOptions({
+  queryKey: ["courses", "admin"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("courses")
+      .select("*, categories(slug,name_ar,name_en)")
+      .order("sort_order");
+    if (error) throw error;
+    return data as CourseWithCat[];
+  },
+});
+
 export const offersQuery = queryOptions({
   queryKey: ["offers", "public"],
   queryFn: async () => {

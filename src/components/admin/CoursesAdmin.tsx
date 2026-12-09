@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Field, NativeSelect } from "@/components/site/fields";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { categoriesQuery, coursesQuery, type Course } from "@/lib/queries";
+import { adminCoursesQuery, categoriesQuery, type Course } from "@/lib/queries";
 import { pick, useLang } from "@/lib/i18n";
 import { AdminSection, ConfirmDelete, EmptyState, ImageField, TableWrap, tdCls, thCls } from "./parts";
 
@@ -200,19 +200,31 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 export function CoursesAdmin() {
   const { t, lang } = useLang();
   const qc = useQueryClient();
-  const { data = [], isLoading } = useQuery(coursesQuery);
+  const { data = [], isLoading } = useQuery(adminCoursesQuery);
   const { data: categories = [] } = useQuery(categoriesQuery);
   const [search, setSearch] = useState("");
+  const [status, setStatus] = useState<"all" | "active" | "inactive">("all");
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Course | null>(null);
   const [form, setForm] = useState<CourseForm>(EMPTY);
   const [busy, setBusy] = useState(false);
 
+  const counts = useMemo(
+    () => ({
+      all: data.length,
+      active: data.filter((c) => c.is_active).length,
+      inactive: data.filter((c) => !c.is_active).length,
+    }),
+    [data],
+  );
+
   const list = useMemo(() => {
+    const byStatus =
+      status === "all" ? data : data.filter((c) => (status === "active" ? c.is_active : !c.is_active));
     const q = search.trim().toLowerCase();
-    if (!q) return data;
-    return data.filter((c) => `${c.title_ar} ${c.title_en} ${c.slug}`.toLowerCase().includes(q));
-  }, [data, search]);
+    if (!q) return byStatus;
+    return byStatus.filter((c) => `${c.title_ar} ${c.title_en} ${c.slug}`.toLowerCase().includes(q));
+  }, [data, search, status]);
 
   const set = <K extends keyof CourseForm>(key: K) => (value: CourseForm[K]) => setForm((p) => ({ ...p, [key]: value }));
 
@@ -328,9 +340,27 @@ export function CoursesAdmin() {
         </Button>
       }
     >
-      <div className="relative mb-4 max-w-sm">
-        <Search className="absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("a_search")} className="ps-9" />
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="relative w-full max-w-sm">
+          <Search className="absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("a_search")} className="ps-9" />
+        </div>
+        {([
+          ["all", t("all"), counts.all],
+          ["active", t("a_active"), counts.active],
+          ["inactive", t("a_inactive"), counts.inactive],
+        ] as const).map(([key, label, n]) => (
+          <Button
+            key={key}
+            type="button"
+            size="sm"
+            variant={status === key ? "default" : "outline"}
+            className="rounded-full"
+            onClick={() => setStatus(key)}
+          >
+            {label} <span className="ms-1 opacity-70">({n})</span>
+          </Button>
+        ))}
       </div>
 
       {isLoading ? (

@@ -10,7 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, NativeSelect } from "@/components/site/fields";
 import { supabase } from "@/integrations/supabase/client";
-import { coursesQuery, isOfferLive, type Offer } from "@/lib/queries";
+import { adminCoursesQuery, isOfferLive, type Offer } from "@/lib/queries";
 import { pick, useLang } from "@/lib/i18n";
 import { AdminSection, ConfirmDelete, EmptyState, ImageField, TableWrap, tdCls, thCls } from "./parts";
 
@@ -91,7 +91,7 @@ export function OffersAdmin() {
       return rows as Offer[];
     },
   });
-  const { data: courses = [] } = useQuery(coursesQuery);
+  const { data: courses = [] } = useQuery(adminCoursesQuery);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Offer | null>(null);
   const [form, setForm] = useState<OfferForm>(EMPTY);

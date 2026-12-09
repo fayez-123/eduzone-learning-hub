@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, NativeSelect } from "@/components/site/fields";
 import { supabase } from "@/integrations/supabase/client";
-import { coursesQuery, type Booking } from "@/lib/queries";
+import { adminCoursesQuery, type Booking } from "@/lib/queries";
 import { pick, useLang, type TKey } from "@/lib/i18n";
 import { waLink } from "@/lib/contact";
 import { AdminSection, ConfirmDelete, EmptyState, TableWrap, tdCls, thCls } from "./parts";
@@ -50,7 +50,7 @@ export function BookingsAdmin() {
       return rows as AdminBooking[];
     },
   });
-  const { data: courses = [] } = useQuery(coursesQuery);
+  const { data: courses = [] } = useQuery(adminCoursesQuery);
   const [q, setQ] = useState("");
   const [courseId, setCourseId] = useState("");
   const [status, setStatus] = useState("");

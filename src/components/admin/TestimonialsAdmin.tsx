@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, NativeSelect } from "@/components/site/fields";
 import { supabase } from "@/integrations/supabase/client";
-import { coursesQuery, type Testimonial } from "@/lib/queries";
+import { adminCoursesQuery, type Testimonial } from "@/lib/queries";
 import { pick, useLang } from "@/lib/i18n";
 import { AdminSection, ConfirmDelete, EmptyState, ImageField, TableWrap, tdCls, thCls } from "./parts";
 
@@ -38,7 +38,7 @@ export function TestimonialsAdmin() {
       return rows as Testimonial[];
     },
   });
-  const { data: courses = [] } = useQuery(coursesQuery);
+  const { data: courses = [] } = useQuery(adminCoursesQuery);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Testimonial | null>(null);
   const [form, setForm] = useState<TestimonialForm>(EMPTY);
