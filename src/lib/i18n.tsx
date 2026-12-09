@@ -86,6 +86,7 @@ const D = {
   footer_cats: ["الأقسام", "Categories"],
   footer_contact: ["تواصل", "Contact"],
   rights: ["جميع الحقوق محفوظة", "All rights reserved"],
+  credit: ["تصميم وتطوير: م. فايز محمد، مهندس برمجيات", "Designed and built by Eng. Fayez Mohamed, Software Engineer"],
   chat_with_us: ["كلمنا واتساب", "Chat with us"],
   lang_title: ["اكتشف العالم من خلال اللغات", "Explore the World Through Languages"],
   lang_desc: ["بنقدم كورسات لغات أونلاين متنوعة لكل الأعمار والمستويات، مع مدرسين متخصصين وطرق تعليم حديثة.", "We offer a variety of online language courses for all ages and proficiency levels, taught by specialized instructors using modern educational methods."],
