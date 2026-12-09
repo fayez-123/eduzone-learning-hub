@@ -19,6 +19,7 @@ import { BookingProvider } from "@/lib/booking";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
+import { CursorTrail } from "@/components/site/CursorTrail";
 import { SplashScreen } from "@/components/site/Splash";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -164,6 +165,7 @@ function RootComponent() {
                 </main>
                 {!isApp && <Footer />}
                 {!isApp && <WhatsAppFloat />}
+                {!isApp && <CursorTrail />}
                 <Toaster position="top-center" richColors />
               </BookingProvider>
             </MotionConfig>

@@ -206,3 +206,19 @@
 @media (prefers-reduced-motion: reduce) {
   .ez-glow { animation: none !important; }
 }
+
+/* Gold sparks that follow the pointer */
+.ez-spark {
+  position: absolute;
+  border-radius: 9999px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background: radial-gradient(circle, hsl(45 96% 66%) 0%, hsl(42 90% 55% / 0.55) 55%, transparent 72%);
+  box-shadow: 0 0 9px hsl(42 90% 55% / 0.7);
+  animation: ez-spark 800ms ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes ez-spark {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.25); }
+}
