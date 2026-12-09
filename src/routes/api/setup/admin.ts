@@ -5,7 +5,7 @@ const json = (body: unknown, status = 200) =>
 
 const ADMIN_USERNAME = "nada";
 const ADMIN_EMAIL = `${ADMIN_USERNAME}@eduzone.academy`;
-const ADMIN_TEMP_PASSWORD = "1234";
+const ADMIN_TEMP_PASSWORD = "nada1234";
 
 /**
  * One-time setup endpoint for the academy owner.
@@ -22,8 +22,18 @@ export const Route = createFileRoute("/api/setup/admin")({
   server: {
     handlers: {
       GET: () => json({ ok: false, code: "post_only", error: "Use POST to create the administrator account." }, 405),
-      POST: async () => {
+      POST: async ({ request }) => {
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+        let password = ADMIN_TEMP_PASSWORD;
+        try {
+          const body = (await request.json()) as { password?: unknown } | null;
+          if (body && typeof body.password === "string" && body.password.length >= 8) {
+            password = body.password;
+          }
+        } catch {
+          // no body, keep the default
+        }
 
         try {
           const { data: list, error: listError } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
@@ -45,7 +55,7 @@ export const Route = createFileRoute("/api/setup/admin")({
 
           const { data: created, error: createError } = await supabaseAdmin.auth.admin.createUser({
             email: ADMIN_EMAIL,
-            password: ADMIN_TEMP_PASSWORD,
+            password,
             email_confirm: true,
             user_metadata: { full_name: ADMIN_USERNAME },
           });
