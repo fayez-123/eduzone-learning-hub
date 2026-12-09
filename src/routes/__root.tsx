@@ -19,6 +19,7 @@ import { BookingProvider } from "@/lib/booking";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
+import { SplashScreen } from "@/components/site/Splash";
 import { supabase } from "@/integrations/supabase/client";
 
 import appCss from "../styles.css?url";
@@ -153,6 +154,7 @@ function RootComponent() {
       <ThemeProvider>
         <LangProvider>
           <AuthProvider>
+            <SplashScreen />
             <MotionConfig reducedMotion="user">
               <BookingProvider>
                 <Navbar />
