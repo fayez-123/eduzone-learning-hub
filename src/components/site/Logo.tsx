@@ -16,6 +16,7 @@ export function Logo({ size = 44, withText = true }: { size?: number; withText?:
         </span>
       ) : (
         <img
+          data-mascot-anchor="1"
           src={logo.url}
           alt="EduZone Academy"
           width={size}
