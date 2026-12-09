@@ -285,6 +285,8 @@ const D = {
   a_upload: ["رفع صورة", "Upload image"],
   a_active: ["نشط", "Active"],
   a_inactive: ["غير نشط", "Inactive"],
+  a_delete_course: ["حذف الكورس نهائيًا", "Delete course permanently"],
+  a_delete_course_d: ["ده هيحذف الكورس وكل بياناته مش هيرجع تاني. لو عايز تخفيه من الموقع بس، اقفل مفتاح «نشط» بدل الحذف.", "This deletes the course and its data for good. To only hide it from the site, switch off Active instead."],
   a_featured: ["مميز في الرئيسية", "Featured on homepage"],
   a_order: ["الترتيب", "Order"],
   a_new_course: ["كورس جديد", "New course"],

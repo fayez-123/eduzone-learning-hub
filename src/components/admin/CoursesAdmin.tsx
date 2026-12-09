@@ -375,12 +375,9 @@ export function CoursesAdmin() {
                     <Switch checked={c.is_featured} onCheckedChange={() => void toggle(c, "is_featured")} />
                   </td>
                   <td className={tdCls}>
-                    <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon" aria-label={t("edit")} onClick={() => startEdit(c)}>
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <ConfirmDelete onConfirm={() => void remove(c.id)} />
-                    </div>
+                    <Button variant="ghost" size="icon" aria-label={t("edit")} onClick={() => startEdit(c)}>
+                      <Pencil className="h-4 w-4" />
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -524,13 +521,27 @@ export function CoursesAdmin() {
               </Field>
             </fieldset>
 
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                {t("cancel")}
-              </Button>
-              <Button type="submit" disabled={busy} className="bg-gradient-gold text-primary-foreground hover:opacity-90">
-                {t("save")}
-              </Button>
+            <DialogFooter className="sm:justify-between">
+              {editing ? (
+                <ConfirmDelete
+                  label={t("a_delete_course")}
+                  description={t("a_delete_course_d")}
+                  onConfirm={() => {
+                    void remove(editing.id);
+                    setOpen(false);
+                  }}
+                />
+              ) : (
+                <span />
+              )}
+              <span className="flex gap-2">
+                <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                  {t("cancel")}
+                </Button>
+                <Button type="submit" disabled={busy} className="bg-gradient-gold text-primary-foreground hover:opacity-90">
+                  {t("save")}
+                </Button>
+              </span>
             </DialogFooter>
           </form>
         </DialogContent>

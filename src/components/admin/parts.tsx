@@ -40,14 +40,28 @@ export function EmptyState({ text }: { text: string }) {
   return <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">{text}</p>;
 }
 
-export function ConfirmDelete({ onConfirm, description }: { onConfirm: () => void; description?: string }) {
+export function ConfirmDelete({
+  onConfirm,
+  description,
+  label,
+}: {
+  onConfirm: () => void;
+  description?: string;
+  label?: string;
+}) {
   const { t } = useLang();
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t("delete")}>
-          <Trash2 className="h-4 w-4 text-destructive" />
-        </Button>
+        {label ? (
+          <Button type="button" variant="ghost" className="text-destructive hover:text-destructive">
+            <Trash2 className="h-4 w-4" /> {label}
+          </Button>
+        ) : (
+          <Button variant="ghost" size="icon" aria-label={t("delete")}>
+            <Trash2 className="h-4 w-4 text-destructive" />
+          </Button>
+        )}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
