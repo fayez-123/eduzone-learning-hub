@@ -150,7 +150,7 @@ function OverviewTab({ userId, onOpen }: { userId: string; onOpen: (tab: Tab) =>
     },
   });
   const { data: favCount = 0 } = useQuery({
-    queryKey: ["favorites", userId],
+    queryKey: ["favorites-count", userId],
     queryFn: async () => {
       const { count } = await supabase.from("favorites").select("course_id", { count: "exact", head: true }).eq("user_id", userId);
       return count ?? 0;
@@ -409,7 +409,7 @@ function BookingsTab({ userId }: { userId: string }) {
 
 function FavoritesTab({ userId }: { userId: string }) {
   const { t } = useLang();
-  const { data: ids = [] } = useQuery({
+  const { data: ids = [] } = useQuery<string[]>({
     queryKey: ["favorites", userId],
     queryFn: async () => {
       const { data, error } = await supabase.from("favorites").select("course_id").eq("user_id", userId);
@@ -418,7 +418,8 @@ function FavoritesTab({ userId }: { userId: string }) {
     },
   });
   const { data: courses = [] } = useQuery(coursesQuery);
-  const list = courses.filter((c) => ids.includes(c.id));
+  const favoriteIds = Array.isArray(ids) ? ids : [];
+  const list = courses.filter((c) => favoriteIds.includes(c.id));
 
   if (list.length === 0) {
     return (

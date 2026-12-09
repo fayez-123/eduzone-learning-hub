@@ -66,7 +66,16 @@ function CoursePage() {
   const { data: fav } = useQuery({
     queryKey: ["fav", user?.id, c?.id],
     enabled: !!user && !!c,
-    queryFn: async () => { const { data } = await supabase.from("favorites").select("course_id").eq("course_id", c!.id).maybeSingle(); return !!data; },
+    queryFn: async () => {
+      if (!user) return false;
+      const { data } = await supabase
+        .from("favorites")
+        .select("course_id")
+        .eq("course_id", c!.id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      return !!data;
+    },
   });
   if (!c) return <NotFound />;
   const L = (f: string) => pick(c, f, lang);
@@ -79,10 +88,16 @@ function CoursePage() {
 
   async function toggleFav() {
     if (!user) { toast.info(t("login_to_fav")); return; }
-    if (fav) await supabase.from("favorites").delete().eq("course_id", c!.id).eq("user_id", user.id);
-    else await supabase.from("favorites").insert({ course_id: c!.id, user_id: user.id });
+    if (fav) {
+      const { error } = await supabase.from("favorites").delete().eq("course_id", c!.id).eq("user_id", user.id);
+      if (error) { toast.error(error.message); return; }
+    } else {
+      const { error } = await supabase.from("favorites").insert({ course_id: c!.id, user_id: user.id });
+      if (error) { toast.error(error.message); return; }
+    }
     await qc.invalidateQueries({ queryKey: ["fav"] });
     await qc.invalidateQueries({ queryKey: ["favorites"] });
+    await qc.invalidateQueries({ queryKey: ["favorites-count"] });
   }
 
   const facts: [typeof Clock, TKey, string][] = [
