@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { CalendarClock, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "./Reveal";
+import { Countdown } from "./Countdown";
 import { pick, useLang } from "@/lib/i18n";
 import { useBooking } from "@/lib/booking";
 import { formatPrice, type OfferWithCourse } from "@/lib/queries";
@@ -22,6 +23,7 @@ export function OfferCard({ offer, index = 0 }: { offer: OfferWithCourse; index?
           )}
           <h3 className="mt-4 text-xl font-bold">{pick(offer, "title", lang)}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{pick(offer, "description", lang)}</p>
+          {pick(offer, "package", lang) && <p className="mt-2 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{pick(offer, "package", lang)}</p>}
           {offer.courses && (
             <Link to="/courses/$slug" params={{ slug: offer.courses.slug }} className="mt-3 inline-block text-sm font-medium text-primary hover:underline">{pick(offer.courses, "title", lang)}</Link>
           )}
@@ -30,6 +32,7 @@ export function OfferCard({ offer, index = 0 }: { offer: OfferWithCourse; index?
             {orig && <span className="text-sm line-through text-muted-foreground">{orig}</span>}
           </div>
           {offer.end_date && <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground"><CalendarClock className="h-3.5 w-3.5" />{t("ends")}: {new Date(offer.end_date).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB")}</p>}
+          {offer.show_countdown && offer.end_date && <Countdown end={offer.end_date} />}
           <Button className="mt-5 w-full bg-gradient-gold text-primary-foreground" onClick={() => openBooking(offer.course_id ?? undefined, offer.id)}>{t("book_now")}</Button>
         </div>
       </article>

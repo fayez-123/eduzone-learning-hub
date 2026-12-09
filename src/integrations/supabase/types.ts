@@ -18,11 +18,27 @@ export type Database = {
         Row: {
           about_ar: string | null
           about_en: string | null
+          about_title_ar: string | null
+          about_title_en: string | null
+          address_ar: string | null
+          address_en: string | null
+          banner_ar: string | null
+          banner_en: string | null
+          building_image_url: string | null
+          cta1_ar: string | null
+          cta1_en: string | null
+          cta2_ar: string | null
+          cta2_en: string | null
           email: string | null
           facebook_url: string | null
           faq: NonNullable<Json>
+          featured_sub_ar: string | null
+          featured_sub_en: string | null
+          featured_title_ar: string | null
+          featured_title_en: string | null
           footer_ar: string | null
           footer_en: string | null
+          gallery: string[]
           hero_desc_ar: string | null
           hero_desc_en: string | null
           hero_image_url: string | null
@@ -31,23 +47,50 @@ export type Database = {
           id: number
           instagram_url: string | null
           landline: string | null
+          map_url: string | null
+          mission_ar: string | null
+          mission_en: string | null
+          offers_title_ar: string | null
+          offers_title_en: string | null
           stat_courses: number | null
           stat_instructors: number | null
           stat_programs: number | null
           stat_students: number | null
           tiktok_url: string | null
           updated_at: string
+          values_ar: string[]
+          values_en: string[]
+          vision_ar: string | null
+          vision_en: string | null
           whatsapp: string | null
+          why_title_ar: string | null
+          why_title_en: string | null
         }
         ComputedFields: never
         Insert: {
           about_ar?: string | null
           about_en?: string | null
+          about_title_ar?: string | null
+          about_title_en?: string | null
+          address_ar?: string | null
+          address_en?: string | null
+          banner_ar?: string | null
+          banner_en?: string | null
+          building_image_url?: string | null
+          cta1_ar?: string | null
+          cta1_en?: string | null
+          cta2_ar?: string | null
+          cta2_en?: string | null
           email?: string | null
           facebook_url?: string | null
           faq?: NonNullable<Json>
+          featured_sub_ar?: string | null
+          featured_sub_en?: string | null
+          featured_title_ar?: string | null
+          featured_title_en?: string | null
           footer_ar?: string | null
           footer_en?: string | null
+          gallery?: string[]
           hero_desc_ar?: string | null
           hero_desc_en?: string | null
           hero_image_url?: string | null
@@ -56,22 +99,49 @@ export type Database = {
           id?: number
           instagram_url?: string | null
           landline?: string | null
+          map_url?: string | null
+          mission_ar?: string | null
+          mission_en?: string | null
+          offers_title_ar?: string | null
+          offers_title_en?: string | null
           stat_courses?: number | null
           stat_instructors?: number | null
           stat_programs?: number | null
           stat_students?: number | null
           tiktok_url?: string | null
           updated_at?: string
+          values_ar?: string[]
+          values_en?: string[]
+          vision_ar?: string | null
+          vision_en?: string | null
           whatsapp?: string | null
+          why_title_ar?: string | null
+          why_title_en?: string | null
         }
         Update: {
           about_ar?: string | null
           about_en?: string | null
+          about_title_ar?: string | null
+          about_title_en?: string | null
+          address_ar?: string | null
+          address_en?: string | null
+          banner_ar?: string | null
+          banner_en?: string | null
+          building_image_url?: string | null
+          cta1_ar?: string | null
+          cta1_en?: string | null
+          cta2_ar?: string | null
+          cta2_en?: string | null
           email?: string | null
           facebook_url?: string | null
           faq?: NonNullable<Json>
+          featured_sub_ar?: string | null
+          featured_sub_en?: string | null
+          featured_title_ar?: string | null
+          featured_title_en?: string | null
           footer_ar?: string | null
           footer_en?: string | null
+          gallery?: string[]
           hero_desc_ar?: string | null
           hero_desc_en?: string | null
           hero_image_url?: string | null
@@ -80,13 +150,24 @@ export type Database = {
           id?: number
           instagram_url?: string | null
           landline?: string | null
+          map_url?: string | null
+          mission_ar?: string | null
+          mission_en?: string | null
+          offers_title_ar?: string | null
+          offers_title_en?: string | null
           stat_courses?: number | null
           stat_instructors?: number | null
           stat_programs?: number | null
           stat_students?: number | null
           tiktok_url?: string | null
           updated_at?: string
+          values_ar?: string[]
+          values_en?: string[]
+          vision_ar?: string | null
+          vision_en?: string | null
           whatsapp?: string | null
+          why_title_ar?: string | null
+          why_title_en?: string | null
         }
         Relationships: []
       }
@@ -265,6 +346,8 @@ export type Database = {
           audience_en: string | null
           audiences: string[]
           category_id: string | null
+          content_ar: string | null
+          content_en: string | null
           created_at: string
           description_ar: string | null
           description_en: string | null
@@ -276,18 +359,26 @@ export type Database = {
           image_url: string | null
           instructor_ar: string | null
           instructor_en: string | null
+          intro_ar: string | null
+          intro_en: string | null
           is_active: boolean
           is_featured: boolean
           is_online: boolean
           learn_ar: string[]
           learn_en: string[]
           levels: string[]
+          objectives_ar: string[]
+          objectives_en: string[]
           packages: NonNullable<Json>
           price: number | null
           promo_price: number | null
+          requirements_ar: string | null
+          requirements_en: string | null
           sessions: number | null
           short_ar: string | null
           short_en: string | null
+          skills_ar: string[]
+          skills_en: string[]
           slug: string
           sort_order: number
           title_ar: string
@@ -302,6 +393,8 @@ export type Database = {
           audience_en?: string | null
           audiences?: string[]
           category_id?: string | null
+          content_ar?: string | null
+          content_en?: string | null
           created_at?: string
           description_ar?: string | null
           description_en?: string | null
@@ -313,18 +406,26 @@ export type Database = {
           image_url?: string | null
           instructor_ar?: string | null
           instructor_en?: string | null
+          intro_ar?: string | null
+          intro_en?: string | null
           is_active?: boolean
           is_featured?: boolean
           is_online?: boolean
           learn_ar?: string[]
           learn_en?: string[]
           levels?: string[]
+          objectives_ar?: string[]
+          objectives_en?: string[]
           packages?: NonNullable<Json>
           price?: number | null
           promo_price?: number | null
+          requirements_ar?: string | null
+          requirements_en?: string | null
           sessions?: number | null
           short_ar?: string | null
           short_en?: string | null
+          skills_ar?: string[]
+          skills_en?: string[]
           slug: string
           sort_order?: number
           title_ar: string
@@ -338,6 +439,8 @@ export type Database = {
           audience_en?: string | null
           audiences?: string[]
           category_id?: string | null
+          content_ar?: string | null
+          content_en?: string | null
           created_at?: string
           description_ar?: string | null
           description_en?: string | null
@@ -349,18 +452,26 @@ export type Database = {
           image_url?: string | null
           instructor_ar?: string | null
           instructor_en?: string | null
+          intro_ar?: string | null
+          intro_en?: string | null
           is_active?: boolean
           is_featured?: boolean
           is_online?: boolean
           learn_ar?: string[]
           learn_en?: string[]
           levels?: string[]
+          objectives_ar?: string[]
+          objectives_en?: string[]
           packages?: NonNullable<Json>
           price?: number | null
           promo_price?: number | null
+          requirements_ar?: string | null
+          requirements_en?: string | null
           sessions?: number | null
           short_ar?: string | null
           short_en?: string | null
+          skills_ar?: string[]
+          skills_en?: string[]
           slug?: string
           sort_order?: number
           title_ar?: string
@@ -451,6 +562,9 @@ export type Database = {
           image_url: string | null
           is_active: boolean
           original_price: number | null
+          package_ar: string | null
+          package_en: string | null
+          show_countdown: boolean
           start_date: string | null
           title_ar: string
           title_en: string
@@ -468,6 +582,9 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           original_price?: number | null
+          package_ar?: string | null
+          package_en?: string | null
+          show_countdown?: boolean
           start_date?: string | null
           title_ar: string
           title_en: string
@@ -484,6 +601,9 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           original_price?: number | null
+          package_ar?: string | null
+          package_en?: string | null
+          show_countdown?: boolean
           start_date?: string | null
           title_ar?: string
           title_en?: string
@@ -506,6 +626,7 @@ export type Database = {
           full_name: string | null
           governorate: string | null
           id: string
+          must_change_password: boolean
           phone: string | null
           updated_at: string
           whatsapp: string | null
@@ -518,6 +639,7 @@ export type Database = {
           full_name?: string | null
           governorate?: string | null
           id: string
+          must_change_password?: boolean
           phone?: string | null
           updated_at?: string
           whatsapp?: string | null
@@ -529,6 +651,7 @@ export type Database = {
           full_name?: string | null
           governorate?: string | null
           id?: string
+          must_change_password?: boolean
           phone?: string | null
           updated_at?: string
           whatsapp?: string | null

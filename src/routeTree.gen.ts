@@ -14,6 +14,7 @@ import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
+import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,12 +41,18 @@ const CoursesIndexRoute = CoursesIndexRouteImport.update({
   path: '/courses/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesSlugRoute = CoursesSlugRouteImport.update({
+  id: '/courses/$slug',
+  path: '/courses/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/languages': typeof LanguagesRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
+  '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/languages': typeof LanguagesRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
+  '/courses/$slug': typeof CoursesSlugRoute
   '/courses': typeof CoursesIndexRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,34 @@ export interface FileRoutesById {
   '/languages': typeof LanguagesRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
+  '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/languages' | '/skills' | '/technology' | '/courses/'
+  fullPaths:
+    | '/'
+    | '/languages'
+    | '/skills'
+    | '/technology'
+    | '/courses/$slug'
+    | '/courses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/languages' | '/skills' | '/technology' | '/courses'
-  id: '__root__' | '/' | '/languages' | '/skills' | '/technology' | '/courses/'
+  to:
+    | '/'
+    | '/languages'
+    | '/skills'
+    | '/technology'
+    | '/courses/$slug'
+    | '/courses'
+  id:
+    | '__root__'
+    | '/'
+    | '/languages'
+    | '/skills'
+    | '/technology'
+    | '/courses/$slug'
+    | '/courses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +104,7 @@ export interface RootRouteChildren {
   LanguagesRoute: typeof LanguagesRoute
   SkillsRoute: typeof SkillsRoute
   TechnologyRoute: typeof TechnologyRoute
+  CoursesSlugRoute: typeof CoursesSlugRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
@@ -116,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses/$slug': {
+      id: '/courses/$slug'
+      path: '/courses/$slug'
+      fullPath: '/courses/$slug'
+      preLoaderRoute: typeof CoursesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -124,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   LanguagesRoute: LanguagesRoute,
   SkillsRoute: SkillsRoute,
   TechnologyRoute: TechnologyRoute,
+  CoursesSlugRoute: CoursesSlugRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }
 export const routeTree = rootRouteImport
