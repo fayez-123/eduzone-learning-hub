@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -41,10 +42,12 @@ const FLOATERS = [
 function Hero() {
   const { t, lang } = useLang();
   const { data: s } = useSuspenseQuery(settingsQuery);
+  const banner = pick(s, "banner", lang);
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 600], [0, 120]);
   const y2 = useTransform(scrollY, [0, 600], [0, -80]);
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
   return (
     <section className="relative -mt-18 overflow-hidden pt-18">
       <div className="absolute inset-0 bg-hero" />
@@ -52,6 +55,9 @@ function Hero() {
       <motion.div style={{ y: y2 }} className="absolute bottom-[-20%] start-[-10%] h-[420px] w-[420px] rounded-full bg-chart-2/20 blur-3xl" />
       <div className="relative container mx-auto grid items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-2">
         <div>
+          {banner ? (
+            <p className="mb-4 inline-flex rounded-full bg-primary/15 px-4 py-1.5 text-sm font-semibold text-primary">{banner}</p>
+          ) : null}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Badge variant="outline" className="glass gap-1.5 rounded-full px-4 py-1.5 text-sm"><Sparkles className="h-3.5 w-3.5 text-primary" />{t("hero_badge")}</Badge>
           </motion.div>
@@ -66,7 +72,7 @@ function Hero() {
               <Link to="/courses">{t("cta_explore")} <Arrow className="h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-7 glass">
-              <Link to="/auth" search={{ mode: "signup" }}>{t("cta_join")}</Link>
+              <Link to="/signup">{t("cta_join")}</Link>
             </Button>
           </motion.div>
         </div>
@@ -74,7 +80,13 @@ function Hero() {
           <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-[12%]">
             <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-gold opacity-40 blur-2xl" />
             <div className="relative h-full w-full rotate-3 overflow-hidden rounded-[2.5rem] border border-primary/40 shadow-elegant transition-transform duration-700 hover:rotate-0">
-              <img src={logo.url} alt="EduZone Academy" fetchPriority="high" className="h-full w-full object-cover" />
+              {heroImageFailed ? (
+                <div className="grid h-full w-full place-items-center bg-gradient-to-br from-primary/30 to-transparent p-6 text-center">
+                  <span className="font-display text-2xl font-bold text-gradient-gold">EduZone Academy</span>
+                </div>
+              ) : (
+                <img src={logo.url} alt="EduZone Academy" fetchPriority="high" onError={() => setHeroImageFailed(true)} className="h-full w-full object-cover" />
+              )}
             </div>
           </motion.div>
           {FLOATERS.map(({ Icon, cls, d }, i) => (
@@ -117,12 +129,13 @@ function Stats() {
 }
 
 function Featured() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { data: s } = useSuspenseQuery(settingsQuery);
   const { data, isLoading } = useQuery(coursesQuery);
   const featured = (data ?? []).filter((c) => c.is_featured).slice(0, 8);
   return (
     <section className="container mx-auto px-4 py-24">
-      <SectionTitle title={t("featured_title")} sub={t("featured_sub")} />
+      <SectionTitle title={pick(s, "featured_title", lang) || t("featured_title")} sub={pick(s, "featured_sub", lang) || t("featured_sub")} />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {isLoading ? Array.from({ length: 4 }, (_, i) => <CourseCardSkeleton key={i} />) : featured.map((c, i) => <CourseCard key={c.id} course={c} index={i} />)}
       </div>
@@ -171,7 +184,8 @@ function Categories() {
 }
 
 function WhyUs() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { data: s } = useSuspenseQuery(settingsQuery);
   const items: [typeof Award, TKey, TKey][] = [
     [Award, "why_1", "why_1d"], [Wifi, "why_2", "why_2d"], [Users, "why_3", "why_3d"], [Clock, "why_4", "why_4d"],
     [BookOpen, "why_5", "why_5d"], [Headphones, "why_6", "why_6d"], [Map, "why_7", "why_7d"],
@@ -180,7 +194,7 @@ function WhyUs() {
     <section className="relative overflow-hidden bg-ink py-24 text-ink-foreground">
       <div className="absolute inset-0 bg-grid opacity-50" />
       <div className="relative container mx-auto px-4">
-        <SectionTitle title={t("why_title")} sub={t("why_sub")} />
+        <SectionTitle title={pick(s, "why_title", lang) || t("why_title")} sub={t("why_sub")} />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map(([Icon, k, d], i) => (
             <Reveal key={k} delay={i * 0.06} className={i === 6 ? "sm:col-span-2 lg:col-span-1" : ""}>
@@ -198,11 +212,12 @@ function WhyUs() {
 }
 
 function Offers() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { data: s } = useSuspenseQuery(settingsQuery);
   const { data = [] } = useQuery(offersQuery);
   return (
     <section className="container mx-auto px-4 py-24">
-      <SectionTitle title={t("offers_title")} sub={t("offers_sub")} />
+      <SectionTitle title={pick(s, "offers_title", lang) || t("offers_title")} sub={t("offers_sub")} />
       {data.length === 0 ? (
         <Reveal className="mx-auto max-w-xl rounded-3xl border border-dashed p-10 text-center text-muted-foreground">{t("no_offers")}</Reveal>
       ) : (
@@ -244,16 +259,17 @@ function Testimonials() {
 }
 
 function FinalCta() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { data: s } = useSuspenseQuery(settingsQuery);
   return (
     <section className="container mx-auto px-4">
       <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-gradient-gold p-10 text-center text-primary-foreground shadow-elegant md:p-16">
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="relative">
-          <h2 className="text-3xl font-extrabold md:text-5xl">{t("final_title")}</h2>
-          <p className="mx-auto mt-4 max-w-xl opacity-80">{t("final_sub")}</p>
+          <h2 className="text-3xl font-extrabold md:text-5xl">{pick(s, "cta1", lang) || t("final_title")}</h2>
+          <p className="mx-auto mt-4 max-w-xl opacity-80">{pick(s, "cta2", lang) || t("final_sub")}</p>
           <Button asChild size="lg" className="mt-8 h-12 rounded-full bg-ink px-8 text-ink-foreground hover:bg-ink/90">
-            <Link to="/auth" search={{ mode: "signup" }}>{t("final_cta")}</Link>
+            <Link to="/signup">{t("final_cta")}</Link>
           </Button>
         </div>
       </Reveal>

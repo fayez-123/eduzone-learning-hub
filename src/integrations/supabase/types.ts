@@ -18,8 +18,11 @@ export type Database = {
         Row: {
           about_ar: string | null
           about_en: string | null
+          about_image_url: string | null
           about_title_ar: string | null
           about_title_en: string | null
+          academy_name_ar: string | null
+          academy_name_en: string | null
           address_ar: string | null
           address_en: string | null
           banner_ar: string | null
@@ -32,6 +35,7 @@ export type Database = {
           email: string | null
           facebook_url: string | null
           faq: NonNullable<Json>
+          favicon_url: string | null
           featured_sub_ar: string | null
           featured_sub_en: string | null
           featured_title_ar: string | null
@@ -47,17 +51,24 @@ export type Database = {
           id: number
           instagram_url: string | null
           landline: string | null
+          logo_url: string | null
           map_url: string | null
+          meta_description_ar: string | null
+          meta_description_en: string | null
+          meta_title_ar: string | null
+          meta_title_en: string | null
           mission_ar: string | null
           mission_en: string | null
           offers_title_ar: string | null
           offers_title_en: string | null
+          phone: string | null
           stat_courses: number | null
           stat_instructors: number | null
           stat_programs: number | null
           stat_students: number | null
           tiktok_url: string | null
           updated_at: string
+          updated_by: string | null
           values_ar: string[]
           values_en: string[]
           vision_ar: string | null
@@ -65,13 +76,18 @@ export type Database = {
           whatsapp: string | null
           why_title_ar: string | null
           why_title_en: string | null
+          working_hours_ar: string | null
+          working_hours_en: string | null
         }
         ComputedFields: never
         Insert: {
           about_ar?: string | null
           about_en?: string | null
+          about_image_url?: string | null
           about_title_ar?: string | null
           about_title_en?: string | null
+          academy_name_ar?: string | null
+          academy_name_en?: string | null
           address_ar?: string | null
           address_en?: string | null
           banner_ar?: string | null
@@ -84,6 +100,7 @@ export type Database = {
           email?: string | null
           facebook_url?: string | null
           faq?: NonNullable<Json>
+          favicon_url?: string | null
           featured_sub_ar?: string | null
           featured_sub_en?: string | null
           featured_title_ar?: string | null
@@ -99,17 +116,24 @@ export type Database = {
           id?: number
           instagram_url?: string | null
           landline?: string | null
+          logo_url?: string | null
           map_url?: string | null
+          meta_description_ar?: string | null
+          meta_description_en?: string | null
+          meta_title_ar?: string | null
+          meta_title_en?: string | null
           mission_ar?: string | null
           mission_en?: string | null
           offers_title_ar?: string | null
           offers_title_en?: string | null
+          phone?: string | null
           stat_courses?: number | null
           stat_instructors?: number | null
           stat_programs?: number | null
           stat_students?: number | null
           tiktok_url?: string | null
           updated_at?: string
+          updated_by?: string | null
           values_ar?: string[]
           values_en?: string[]
           vision_ar?: string | null
@@ -117,12 +141,17 @@ export type Database = {
           whatsapp?: string | null
           why_title_ar?: string | null
           why_title_en?: string | null
+          working_hours_ar?: string | null
+          working_hours_en?: string | null
         }
         Update: {
           about_ar?: string | null
           about_en?: string | null
+          about_image_url?: string | null
           about_title_ar?: string | null
           about_title_en?: string | null
+          academy_name_ar?: string | null
+          academy_name_en?: string | null
           address_ar?: string | null
           address_en?: string | null
           banner_ar?: string | null
@@ -135,6 +164,7 @@ export type Database = {
           email?: string | null
           facebook_url?: string | null
           faq?: NonNullable<Json>
+          favicon_url?: string | null
           featured_sub_ar?: string | null
           featured_sub_en?: string | null
           featured_title_ar?: string | null
@@ -150,17 +180,24 @@ export type Database = {
           id?: number
           instagram_url?: string | null
           landline?: string | null
+          logo_url?: string | null
           map_url?: string | null
+          meta_description_ar?: string | null
+          meta_description_en?: string | null
+          meta_title_ar?: string | null
+          meta_title_en?: string | null
           mission_ar?: string | null
           mission_en?: string | null
           offers_title_ar?: string | null
           offers_title_en?: string | null
+          phone?: string | null
           stat_courses?: number | null
           stat_instructors?: number | null
           stat_programs?: number | null
           stat_students?: number | null
           tiktok_url?: string | null
           updated_at?: string
+          updated_by?: string | null
           values_ar?: string[]
           values_en?: string[]
           vision_ar?: string | null
@@ -168,6 +205,8 @@ export type Database = {
           whatsapp?: string | null
           why_title_ar?: string | null
           why_title_en?: string | null
+          working_hours_ar?: string | null
+          working_hours_en?: string | null
         }
         Relationships: []
       }
@@ -183,6 +222,9 @@ export type Database = {
           level: string | null
           notes: string | null
           offer_id: string | null
+          package_key: string | null
+          package_label_ar: string | null
+          package_label_en: string | null
           parent_name: string | null
           payment_status: string
           phone: string
@@ -205,6 +247,9 @@ export type Database = {
           level?: string | null
           notes?: string | null
           offer_id?: string | null
+          package_key?: string | null
+          package_label_ar?: string | null
+          package_label_en?: string | null
           parent_name?: string | null
           payment_status?: string
           phone: string
@@ -226,6 +271,9 @@ export type Database = {
           level?: string | null
           notes?: string | null
           offer_id?: string | null
+          package_key?: string | null
+          package_label_ar?: string | null
+          package_label_en?: string | null
           parent_name?: string | null
           payment_status?: string
           phone?: string
@@ -260,11 +308,13 @@ export type Database = {
           description_en: string | null
           id: string
           image_url: string | null
+          is_active: boolean
           name_ar: string
           name_en: string
           parent_id: string | null
           slug: string
           sort_order: number
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -273,11 +323,13 @@ export type Database = {
           description_en?: string | null
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name_ar: string
           name_en: string
           parent_id?: string | null
           slug: string
           sort_order?: number
+          updated_at?: string
         }
         Update: {
           created_at?: string
@@ -285,11 +337,13 @@ export type Database = {
           description_en?: string | null
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name_ar?: string
           name_en?: string
           parent_id?: string | null
           slug?: string
           sort_order?: number
+          updated_at?: string
         }
         Relationships: [
           {
@@ -303,6 +357,7 @@ export type Database = {
       }
       contact_messages: {
         Row: {
+          admin_notes: string | null
           course: string | null
           created_at: string
           email: string | null
@@ -312,9 +367,12 @@ export type Database = {
           is_read: boolean
           message: string
           phone: string
+          subject: string | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
+          admin_notes?: string | null
           course?: string | null
           created_at?: string
           email?: string | null
@@ -324,8 +382,11 @@ export type Database = {
           is_read?: boolean
           message: string
           phone: string
+          subject?: string | null
+          updated_at?: string
         }
         Update: {
+          admin_notes?: string | null
           course?: string | null
           created_at?: string
           email?: string | null
@@ -335,6 +396,8 @@ export type Database = {
           is_read?: boolean
           message?: string
           phone?: string
+          subject?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -349,10 +412,14 @@ export type Database = {
           content_ar: string | null
           content_en: string | null
           created_at: string
+          currency: string
+          curriculum_ar: string[]
+          curriculum_en: string[]
           description_ar: string | null
           description_en: string | null
           duration_ar: string | null
           duration_en: string | null
+          duration_weeks: number | null
           faq: NonNullable<Json>
           icon: string | null
           id: string
@@ -372,6 +439,8 @@ export type Database = {
           packages: NonNullable<Json>
           price: number | null
           promo_price: number | null
+          required_experience_ar: string | null
+          required_experience_en: string | null
           requirements_ar: string | null
           requirements_en: string | null
           sessions: number | null
@@ -396,10 +465,14 @@ export type Database = {
           content_ar?: string | null
           content_en?: string | null
           created_at?: string
+          currency?: string
+          curriculum_ar?: string[]
+          curriculum_en?: string[]
           description_ar?: string | null
           description_en?: string | null
           duration_ar?: string | null
           duration_en?: string | null
+          duration_weeks?: number | null
           faq?: NonNullable<Json>
           icon?: string | null
           id?: string
@@ -419,6 +492,8 @@ export type Database = {
           packages?: NonNullable<Json>
           price?: number | null
           promo_price?: number | null
+          required_experience_ar?: string | null
+          required_experience_en?: string | null
           requirements_ar?: string | null
           requirements_en?: string | null
           sessions?: number | null
@@ -442,10 +517,14 @@ export type Database = {
           content_ar?: string | null
           content_en?: string | null
           created_at?: string
+          currency?: string
+          curriculum_ar?: string[]
+          curriculum_en?: string[]
           description_ar?: string | null
           description_en?: string | null
           duration_ar?: string | null
           duration_en?: string | null
+          duration_weeks?: number | null
           faq?: NonNullable<Json>
           icon?: string | null
           id?: string
@@ -465,6 +544,8 @@ export type Database = {
           packages?: NonNullable<Json>
           price?: number | null
           promo_price?: number | null
+          required_experience_ar?: string | null
+          required_experience_en?: string | null
           requirements_ar?: string | null
           requirements_en?: string | null
           sessions?: number | null
@@ -522,6 +603,9 @@ export type Database = {
           created_at: string
           id: string
           is_read: boolean
+          kind: string
+          link: string | null
+          read_at: string | null
           title_ar: string
           title_en: string
           user_id: string
@@ -533,6 +617,9 @@ export type Database = {
           created_at?: string
           id?: string
           is_read?: boolean
+          kind?: string
+          link?: string | null
+          read_at?: string | null
           title_ar: string
           title_en: string
           user_id: string
@@ -543,6 +630,9 @@ export type Database = {
           created_at?: string
           id?: string
           is_read?: boolean
+          kind?: string
+          link?: string | null
+          read_at?: string | null
           title_ar?: string
           title_en?: string
           user_id?: string
@@ -564,10 +654,13 @@ export type Database = {
           original_price: number | null
           package_ar: string | null
           package_en: string | null
+          promo_code: string | null
           show_countdown: boolean
+          sort_order: number
           start_date: string | null
           title_ar: string
           title_en: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -584,10 +677,13 @@ export type Database = {
           original_price?: number | null
           package_ar?: string | null
           package_en?: string | null
+          promo_code?: string | null
           show_countdown?: boolean
+          sort_order?: number
           start_date?: string | null
           title_ar: string
           title_en: string
+          updated_at?: string
         }
         Update: {
           course_id?: string | null
@@ -603,10 +699,13 @@ export type Database = {
           original_price?: number | null
           package_ar?: string | null
           package_en?: string | null
+          promo_code?: string | null
           show_countdown?: boolean
+          sort_order?: number
           start_date?: string | null
           title_ar?: string
           title_en?: string
+          updated_at?: string
         }
         Relationships: [
           {
@@ -623,11 +722,14 @@ export type Database = {
           age: number | null
           avatar_url: string | null
           created_at: string
+          email: string | null
           full_name: string | null
           governorate: string | null
           id: string
+          locale: string
           must_change_password: boolean
           phone: string | null
+          theme: string
           updated_at: string
           whatsapp: string | null
         }
@@ -636,11 +738,14 @@ export type Database = {
           age?: number | null
           avatar_url?: string | null
           created_at?: string
+          email?: string | null
           full_name?: string | null
           governorate?: string | null
           id: string
+          locale?: string
           must_change_password?: boolean
           phone?: string | null
+          theme?: string
           updated_at?: string
           whatsapp?: string | null
         }
@@ -648,11 +753,14 @@ export type Database = {
           age?: number | null
           avatar_url?: string | null
           created_at?: string
+          email?: string | null
           full_name?: string | null
           governorate?: string | null
           id?: string
+          locale?: string
           must_change_password?: boolean
           phone?: string | null
+          theme?: string
           updated_at?: string
           whatsapp?: string | null
         }
@@ -662,30 +770,45 @@ export type Database = {
         Row: {
           author_name: string
           author_role: string | null
+          avatar_url: string | null
           content: string
+          content_en: string | null
+          course_id: string | null
           created_at: string
           id: string
           is_approved: boolean
           rating: number
+          sort_order: number
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
           author_name: string
           author_role?: string | null
+          avatar_url?: string | null
           content: string
+          content_en?: string | null
+          course_id?: string | null
           created_at?: string
           id?: string
           is_approved?: boolean
           rating?: number
+          sort_order?: number
+          updated_at?: string
         }
         Update: {
           author_name?: string
           author_role?: string | null
+          avatar_url?: string | null
           content?: string
+          content_en?: string | null
+          course_id?: string | null
           created_at?: string
           id?: string
           is_approved?: boolean
           rating?: number
+          sort_order?: number
+          updated_at?: string
         }
         Relationships: []
       }

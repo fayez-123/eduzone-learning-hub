@@ -34,7 +34,7 @@ export const Route = createFileRoute("/courses/$slug")({
   } : { meta: [{ title: "Course | EduZone Academy" }, { name: "robots", content: "noindex" }] },
   component: CoursePage,
   notFoundComponent: NotFound,
-  errorComponent: ({ error }: ErrorComponentProps) => <div className="container mx-auto p-20 text-center">{error.message}</div>,
+  errorComponent: ({ error }: ErrorComponentProps) => <div className="container mx-auto p-20 text-center">{error instanceof Error ? error.message : String(error)}</div>,
 });
 
 function NotFound() {

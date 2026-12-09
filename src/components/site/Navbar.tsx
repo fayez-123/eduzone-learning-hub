@@ -43,7 +43,7 @@ export function useSignOut() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
+    navigate({ to: "/login", replace: true });
   };
 }
 
@@ -81,8 +81,8 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Button asChild variant="ghost" size="sm"><Link to="/auth">{t("nav_login")}</Link></Button>
-                <Button asChild size="sm" className="bg-gradient-gold text-primary-foreground shadow-elegant"><Link to="/auth" search={{ mode: "signup" }}>{t("nav_signup")}</Link></Button>
+                <Button asChild variant="ghost" size="sm"><Link to="/login">{t("nav_login")}</Link></Button>
+                <Button asChild size="sm" className="bg-gradient-gold text-primary-foreground shadow-elegant"><Link to="/signup">{t("nav_signup")}</Link></Button>
               </>
             )}
           </div>
@@ -107,8 +107,8 @@ export function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link to="/auth" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_login")}</Link>
-                    <Button asChild className="bg-gradient-gold text-primary-foreground"><Link to="/auth" search={{ mode: "signup" }} onClick={() => setOpen(false)}>{t("nav_signup")}</Link></Button>
+                    <Link to="/login" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_login")}</Link>
+                    <Button asChild className="bg-gradient-gold text-primary-foreground"><Link to="/signup" onClick={() => setOpen(false)}>{t("nav_signup")}</Link></Button>
                   </>
                 )}
               </div>

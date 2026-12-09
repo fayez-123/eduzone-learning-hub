@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -87,17 +87,26 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[92vh] overflow-y-auto">
-        {done ? (
+        {!user ? (
+          <div className="py-10 text-center">
+            <LogIn className="mx-auto h-14 w-14 text-primary" />
+            <h3 className="mt-4 text-2xl font-bold">{t("booking_login_required")}</h3>
+            <p className="mt-2 text-muted-foreground">{t("booking_account_hint")}</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              <Button asChild className="bg-gradient-gold text-primary-foreground hover:opacity-90">
+                <Link to="/login" onClick={() => onOpenChange(false)}>{t("nav_login")}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/signup" onClick={() => onOpenChange(false)}>{t("nav_signup")}</Link>
+              </Button>
+            </div>
+          </div>
+        ) : done ? (
           <div className="py-10 text-center">
             <CheckCircle2 className="mx-auto h-16 w-16 text-success" />
             <h3 className="mt-4 text-2xl font-bold">{t("booking_done")}</h3>
             <p className="mt-2 text-muted-foreground">{t("booking_done_d")}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t("booking_note")}</p>
-            {!user && (
-              <p className="mt-4 text-sm">
-                <Link to="/auth" onClick={() => onOpenChange(false)} className="text-primary underline">{t("booking_account_hint")}</Link>
-              </p>
-            )}
             <Button className="mt-6" onClick={() => onOpenChange(false)}>{t("close")}</Button>
           </div>
         ) : (

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Clock, Signal } from "lucide-react";
@@ -15,6 +16,7 @@ export function CourseCard({ course, index = 0, dark = false }: { course: Course
   const price = formatPrice(course.price, t("egp"));
   const promo = formatPrice(course.promo_price, t("egp"));
   const hue = HUES[index % HUES.length] ?? "from-primary/30";
+  const [imageFailed, setImageFailed] = useState(false);
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
@@ -25,8 +27,14 @@ export function CourseCard({ course, index = 0, dark = false }: { course: Course
       className={`group flex flex-col overflow-hidden rounded-3xl border shadow-soft transition-shadow hover:shadow-elegant ${dark ? "bg-card/10 border-primary/20 text-ink-foreground backdrop-blur" : "bg-card"}`}
     >
       <div className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${hue} to-transparent`}>
-        {course.image_url ? (
-          <img src={course.image_url} alt={pick(course, "title", lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        {course.image_url && !imageFailed ? (
+          <img
+            src={course.image_url}
+            alt={pick(course, "title", lang)}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
         ) : (
           <div className="flex h-full items-center justify-center">
             <span className="text-7xl drop-shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">{course.icon ?? "📘"}</span>

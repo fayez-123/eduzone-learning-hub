@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarClock, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,11 +13,20 @@ export function OfferCard({ offer, index = 0 }: { offer: OfferWithCourse; index?
   const { openBooking } = useBooking();
   const orig = formatPrice(offer.original_price, t("egp"));
   const disc = formatPrice(offer.discounted_price, t("egp"));
+  const [imageFailed, setImageFailed] = useState(false);
   return (
     <Reveal delay={index * 0.08}>
       <article className="group relative h-full overflow-hidden rounded-3xl border border-primary/30 bg-card shadow-soft transition-shadow hover:shadow-elegant">
         <div className="absolute -top-16 -end-16 h-40 w-40 rounded-full bg-gradient-gold opacity-30 blur-2xl transition-opacity group-hover:opacity-60" />
-        {offer.image_url && <img src={offer.image_url} alt={pick(offer, "title", lang)} loading="lazy" className="aspect-[16/9] w-full object-cover" />}
+        {offer.image_url && !imageFailed && (
+          <img
+            src={offer.image_url}
+            alt={pick(offer, "title", lang)}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="aspect-[16/9] w-full object-cover"
+          />
+        )}
         <div className="relative p-6">
           {offer.discount_percent != null && (
             <span className="inline-flex items-center gap-1 rounded-full bg-gradient-gold px-3 py-1 text-sm font-bold text-primary-foreground"><Tag className="h-3.5 w-3.5" />{Number(offer.discount_percent)}% {t("off")}</span>
