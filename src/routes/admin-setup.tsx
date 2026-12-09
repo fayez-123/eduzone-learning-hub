@@ -32,11 +32,12 @@ function AdminSetupPage() {
     setMigration({ state: "busy", message: "" });
     try {
       const response = await fetch("/api/setup/migrate", { method: "POST" });
-      const body = (await response.json()) as { ok?: boolean; code?: string; error?: string; statements?: number };
+      const body = (await response.json()) as { ok?: boolean; code?: string; error?: string; statements?: number; connection_env?: string };
+      const via = body.connection_env ? ` (${t("setup_migrate_env")}: ${body.connection_env})` : "";
       if (body.ok && body.code === "applied") {
-        setMigration({ state: "done", message: `${t("setup_migrate_ok")} (${body.statements ?? 0})` });
+        setMigration({ state: "done", message: `${t("setup_migrate_ok")} (${body.statements ?? 0})${via}` });
       } else if (body.ok) {
-        setMigration({ state: "done", message: t("setup_migrate_already") });
+        setMigration({ state: "done", message: `${t("setup_migrate_already")}${via}` });
       } else if (body.code === "admin_exists") {
         setMigration({ state: "error", message: t("setup_migrate_locked") });
       } else if (body.code === "missing_env") {

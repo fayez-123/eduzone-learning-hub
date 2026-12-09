@@ -87,6 +87,10 @@ $ npm run build
 [nitro] ✔ You can preview this build using npx vite preview
 ```
 
+Re-run after the connection-string change: `npx tsc --noEmit` exit 0 with no output, `npm run build`
+succeeded again (`.output/nitro.json`, `.output/public/_headers`, `.wrangler/deploy/config.json`
+generated).
+
 ### Live database probes (anon key from `.env`)
 
 - All 11 pre-migration tables answer `200` (courses, categories, offers, testimonials, bookings,
@@ -104,10 +108,16 @@ so the emoji placeholder is the intended state.
 ### Migration endpoint
 
 ```
-$ curl -i -X POST http://127.0.0.1:5199/api/setup/migrate
-HTTP/1.1 503
-content-type: application/json; charset=utf-8
-{"ok":false,"code":"missing_env","error":"LOVABLE_DB_MIGRATION_URL is not set for this deployment, so the migration cannot run from here."}
+$ curl -X POST http://127.0.0.1:5199/api/setup/migrate          # no connection string set
+{"ok":false,"code":"missing_env","error":"No database connection string is set for this deployment. Looked for SUPABASE_DB_URL, LOVABLE_DB_MIGRATION_URL, DATABASE_URL; the migration cannot run from here.","checked":["SUPABASE_DB_URL","LOVABLE_DB_MIGRATION_URL","DATABASE_URL"]}
+HTTP 503
+
+# same endpoint with one variable set to an unreachable host, once per variable name
+$ SUPABASE_DB_URL='postgresql://u:p@127.0.0.1:5599/postgres?sslmode=require' npm run dev ...
+{"ok":false,"code":"failed","error":"connect ECONNREFUSED 127.0.0.1:5599","connection_env":"SUPABASE_DB_URL"}
+HTTP 500
+$ LOVABLE_DB_MIGRATION_URL='...same...' -> {"connection_env":"LOVABLE_DB_MIGRATION_URL"} HTTP 500
+$ DATABASE_URL='...same...'             -> {"connection_env":"DATABASE_URL"}             HTTP 500
 
 $ curl -o /dev/null -w "%{http_code}" http://127.0.0.1:5199/api/setup/migrate
 405
@@ -115,8 +125,12 @@ $ curl -o /dev/null -w "%{http_code}" http://127.0.0.1:5199/api/setup/migrate
 
 How the route is built (`src/routes/api/setup/migrate.ts` + `src/lib/setup-migration.server.ts`):
 
-- `POST` only. Reads `process.env.LOVABLE_DB_MIGRATION_URL`; if it is missing it answers `503`
-  `missing_env` and does nothing.
+- `POST` only. Resolves the connection string from the first of `SUPABASE_DB_URL` (the reserved
+  secret Lovable populates for the built-in backend), then `LOVABLE_DB_MIGRATION_URL`, then
+  `DATABASE_URL`. With none set it answers `503` `missing_env` naming all three and does nothing.
+  Every response says which variable it used (`connection_env`).
+- A `?sslmode=require` suffix is fine: the postgres client reads sslmode from the connection string
+  and negotiates TLS, so Supabase pooler URLs work as they are.
 - Refuses with `admin_exists` once any row in `user_roles` has `role = 'admin'`, and answers
   `already_applied` when the marker row for `b746b8a2` exists in `schema_migrations`.
 - Otherwise runs the whole reviewed SQL in **one** transaction with the `postgres` package
@@ -125,13 +139,15 @@ How the route is built (`src/routes/api/setup/migrate.ts` + `src/lib/setup-migra
 
 ## Not done / needs the owner
 
-1. **The migration has not been applied anywhere.** There is no database connection string in this
-   project. `.env` only has `SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and
-   their `VITE_` twins — no Postgres URL. So `/api/setup/migrate` will keep answering `503
-   missing_env` until `LOVABLE_DB_MIGRATION_URL` is set as a deployment secret. Its shape for a
-   Supabase/Lovable Cloud project is the direct or pooler connection string, e.g.
-   `postgresql://postgres.<project-ref>:<db-password>@aws-0-<region>.pooler.supabase.com:6543/postgres`.
-   Alternatively paste `apply-b746b8a2.sql` into the Supabase SQL editor once.
+1. **The migration has not been applied anywhere** — only because it cannot be run from this
+   machine: `.env` has `SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and their
+   `VITE_` twins, and no database connection string of any kind. It does not need one added by hand:
+   Lovable populates the reserved secret `SUPABASE_DB_URL` for the built-in backend, which the route
+   now reads first, so on a deployed Lovable project `/admin-setup` step 1 should work with nothing
+   to configure. If the deployment has no `SUPABASE_DB_URL`, add `LOVABLE_DB_MIGRATION_URL` or
+   `DATABASE_URL` with a direct or pooler connection string
+   (`postgresql://postgres.<project-ref>:<db-password>@aws-0-<region>.pooler.supabase.com:6543/postgres`).
+   Pasting `apply-b746b8a2.sql` into the Supabase SQL editor once is the alternative.
 2. Until that migration runs: the `media` bucket does not exist (image upload fails), students
    cannot read or cancel their own bookings, and the new `academy_settings` columns are ignored.
    Everything that only touches pre-migration columns works today.

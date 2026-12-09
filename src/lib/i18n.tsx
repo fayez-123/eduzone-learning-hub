@@ -479,7 +479,8 @@ const D = {
   setup_migrate_ok: ["تم تطبيق الترحيل بنجاح.", "Migration applied successfully."],
   setup_migrate_already: ["الترحيل متطبق بالفعل.", "The migration has already run."],
   setup_migrate_locked: ["الخطوة دي مقفولة لأن فيه حساب مدير موجود بالفعل.", "This step is closed because an admin account already exists."],
-  setup_migrate_missing_env: ["محتاج إعداد LOVABLE_DB_MIGRATION_URL في إعدادات المشروع قبل تشغيل الترحيل.", "LOVABLE_DB_MIGRATION_URL must be set in the project settings before the migration can run."],
+  setup_migrate_missing_env: ["الخطوة دي محتاجة اتصال بقاعدة البيانات. بندور على SUPABASE_DB_URL (بيتظبط تلقائياً من Lovable) أو LOVABLE_DB_MIGRATION_URL أو DATABASE_URL في إعدادات المشروع.", "This step needs a database connection string. Looking for SUPABASE_DB_URL (set automatically by Lovable), LOVABLE_DB_MIGRATION_URL or DATABASE_URL in the project secrets."],
+  setup_migrate_env: ["تم الاتصال عبر", "connected via"],
 } as const;
 
 export type TKey = keyof typeof D;
