@@ -199,6 +199,12 @@ const D = {
   save_password: ["حفظ كلمة المرور", "Save password"],
   password_saved: ["تم تحديث كلمة المرور.", "Password updated."],
   invalid_login: ["البريد أو كلمة المرور غير صحيحة.", "Invalid email or password."],
+  err_email_not_confirmed: ["الحساب اتعمل بس لسه محتاج تأكيد البريد. افتح الإيميل اللي وصلك واضغط اللينك، وبعدها سجّل الدخول.", "Your account exists but the email is not confirmed yet. Open the email we sent, click the link, then log in."],
+  confirm_email_help: ["لو الإيميل مش موجود في الوارد، شوف مجلد الرسائل غير المرغوب فيها، أو ابعت اللينك تاني.", "If the email is not in your inbox, check the spam folder, or send the link again."],
+  resend_confirm: ["ابعت إيميل التأكيد تاني", "Resend the confirmation email"],
+  confirm_sent: ["بعتناه تاني. راجع بريدك.", "Sent again. Please check your email."],
+  err_rate_limited: ["في محاولات كتير دلوقتي. جرب تاني بعد دقيقة.", "Too many attempts right now. Try again in a minute."],
+  account_ready_login: ["الحساب اتعمل بنجاح. سجّل الدخول بنفس الإيميل وكلمة المرور.", "Your account was created. Log in with the same email and password."],
   // dashboard
   d_overview: ["نظرة عامة", "Overview"],
   d_profile: ["ملفي الشخصي", "My Profile"],

@@ -13,6 +13,7 @@ import { coursesQuery, offersQuery } from "@/lib/queries";
 import { pick, useLang, type TKey } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { GOVERNORATES } from "@/lib/governorates";
+import { savePendingBooking } from "@/lib/pending-booking";
 import { Field, NativeSelect } from "./fields";
 
 const phoneRe = /^\+?[0-9\s-]{8,16}$/;
@@ -60,6 +61,14 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
 
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
 
+  // Guests are sent to login/signup: keep the course they picked so the dialog
+  // reopens with it once they are inside.
+  function rememberPending() {
+    const courseId = initialCourseId || f.course_id;
+    const offerId = initialOfferId || f.offer_id;
+    savePendingBooking({ ...(courseId ? { course_id: courseId } : {}), ...(offerId ? { offer_id: offerId } : {}) });
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const r = schema.safeParse(f);
@@ -94,10 +103,10 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
             <p className="mt-2 text-muted-foreground">{t("booking_account_hint")}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               <Button asChild className="bg-gradient-gold text-primary-foreground hover:opacity-90">
-                <Link to="/login" onClick={() => onOpenChange(false)}>{t("nav_login")}</Link>
+                <Link to="/login" onClick={() => { rememberPending(); onOpenChange(false); }}>{t("nav_login")}</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link to="/signup" onClick={() => onOpenChange(false)}>{t("nav_signup")}</Link>
+                <Link to="/signup" onClick={() => { rememberPending(); onOpenChange(false); }}>{t("nav_signup")}</Link>
               </Button>
             </div>
           </div>

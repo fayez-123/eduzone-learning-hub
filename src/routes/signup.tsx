@@ -9,6 +9,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
+import { registerStudent } from "@/lib/signup.functions";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -50,12 +51,55 @@ function SignupPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setBusy(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: form.email.trim(),
+    const payload = {
+      full_name: form.full_name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim().toLowerCase(),
       password: form.password,
+    };
+
+    setBusy(true);
+    let createdOnServer = false;
+    try {
+      const result = await registerStudent({ data: payload });
+      if (result.ok) {
+        createdOnServer = true;
+      } else if (result.code === "email_taken") {
+        setBusy(false);
+        setErrors({ form: t("email_in_use") });
+        return;
+      } else if (result.code === "rate_limited") {
+        setBusy(false);
+        setErrors({ form: t("err_rate_limited") });
+        return;
+      } else if (result.code !== "unavailable") {
+        setBusy(false);
+        setErrors({ form: result.error || t("err_generic") });
+        return;
+      }
+    } catch {
+      // Server sign-up unreachable: fall back to the browser flow below.
+    }
+
+    if (createdOnServer) {
+      const { data: signed, error: signInError } = await supabase.auth.signInWithPassword({
+        email: payload.email,
+        password: payload.password,
+      });
+      setBusy(false);
+      if (signInError || !signed.user) {
+        setErrors({ form: t("account_ready_login") });
+        return;
+      }
+      void navigate({ to: "/dashboard", replace: true });
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signUp({
+      email: payload.email,
+      password: payload.password,
       options: {
-        data: { full_name: form.full_name.trim(), phone: form.phone.trim() },
+        data: { full_name: payload.full_name, phone: payload.phone },
         emailRedirectTo: `${window.location.origin}/login`,
       },
     });
@@ -63,6 +107,10 @@ function SignupPage() {
     if (error) {
       const msg = error.message.toLowerCase();
       setErrors({ form: msg.includes("already") ? t("email_in_use") : msg.includes("password") ? t("weak_password") : t("err_generic") });
+      return;
+    }
+    if (data.user && (data.user.identities?.length ?? 0) === 0) {
+      setErrors({ form: t("email_in_use") });
       return;
     }
     if (data.session) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
@@ -22,6 +22,8 @@ import { Field, NativeSelect } from "@/components/site/fields";
 import { CourseCard } from "@/components/site/CourseCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { useBooking } from "@/lib/booking";
+import { takePendingBooking } from "@/lib/pending-booking";
 import { pick, useLang, type TKey } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { coursesQuery, type Booking } from "@/lib/queries";
@@ -69,10 +71,22 @@ function DashboardPage() {
   const navigate = useNavigate();
   const search = Route.useSearch();
   const tab: Tab = search.tab ?? "overview";
+  const { openBooking } = useBooking();
+  const pendingRestored = useRef(false);
 
   useEffect(() => {
     if (!loading && !user) void navigate({ to: "/login", replace: true });
   }, [loading, user, navigate]);
+
+  // A guest who left the booking dialog to create an account gets it back here.
+  useEffect(() => {
+    if (loading || !user || pendingRestored.current) return;
+    const pending = takePendingBooking();
+    if (!pending) return;
+    pendingRestored.current = true;
+    const timer = setTimeout(() => openBooking(pending.course_id, pending.offer_id), 700);
+    return () => clearTimeout(timer);
+  }, [loading, user, openBooking]);
 
   if (loading || !user) {
     return (

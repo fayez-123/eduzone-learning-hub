@@ -17,7 +17,8 @@ export function Logo({ size = 44, withText = true }: { size?: number; withText?:
       ) : (
         <img
           src={logo.url}
-          alt="EduZone Academy"
+          alt=""
+          aria-hidden="true"
           width={size}
           height={size}
           onError={() => setImageFailed(true)}

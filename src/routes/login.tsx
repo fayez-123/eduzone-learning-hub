@@ -29,6 +29,8 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [needsConfirm, setNeedsConfirm] = useState(false);
+  const [resent, setResent] = useState(false);
 
   useEffect(() => {
     if (!loading && user) void navigate({ to: "/dashboard", replace: true });
@@ -37,12 +39,21 @@ function LoginPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setResent(false);
     if (!email.trim()) return setError(t("required"));
     if (!password) return setError(t("required"));
     setBusy(true);
     const { data, error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (signInError || !data.user) {
       setBusy(false);
+      const code = (signInError as { code?: string } | null)?.code ?? "";
+      const message = (signInError?.message ?? "").toLowerCase();
+      if (code === "email_not_confirmed" || message.includes("email not confirmed")) {
+        setNeedsConfirm(true);
+        setError(t("err_email_not_confirmed"));
+        return;
+      }
+      setNeedsConfirm(false);
       setError(t("invalid_login"));
       return;
     }
@@ -50,6 +61,22 @@ function LoginPage() {
     setBusy(false);
     const admin = !!roles?.some((r) => r.role === "admin");
     void navigate({ to: admin ? "/admin" : "/dashboard", replace: true });
+  }
+
+  async function resendConfirmation() {
+    setError("");
+    setBusy(true);
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim(),
+      options: { emailRedirectTo: `${window.location.origin}/login` },
+    });
+    setBusy(false);
+    if (resendError) {
+      setError(resendError.message);
+      return;
+    }
+    setResent(true);
   }
 
   return (
@@ -73,6 +100,18 @@ function LoginPage() {
           <PasswordInput dir="ltr" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        {needsConfirm ? (
+          <div className="rounded-xl border border-primary/30 bg-primary/5 p-3">
+            <p className="text-xs leading-relaxed text-muted-foreground">{t("confirm_email_help")}</p>
+            {resent ? (
+              <p className="mt-2 text-xs font-semibold text-success">{t("confirm_sent")}</p>
+            ) : (
+              <Button type="button" variant="outline" size="sm" onClick={() => void resendConfirmation()} disabled={busy} className="mt-2 w-full">
+                {t("resend_confirm")}
+              </Button>
+            )}
+          </div>
+        ) : null}
         <Button type="submit" size="lg" disabled={busy} className="w-full bg-gradient-gold text-primary-foreground hover:opacity-90">
           {busy ? (
             <>
