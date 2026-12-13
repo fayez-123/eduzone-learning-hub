@@ -9,7 +9,6 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
-import { registerStudent } from "@/lib/signup.functions";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -59,42 +58,6 @@ function SignupPage() {
     };
 
     setBusy(true);
-    let createdOnServer = false;
-    try {
-      const result = await registerStudent({ data: payload });
-      if (result.ok) {
-        createdOnServer = true;
-      } else if (result.code === "email_taken") {
-        setBusy(false);
-        setErrors({ form: t("email_in_use") });
-        return;
-      } else if (result.code === "rate_limited") {
-        setBusy(false);
-        setErrors({ form: t("err_rate_limited") });
-        return;
-      } else if (result.code !== "unavailable") {
-        setBusy(false);
-        setErrors({ form: result.error || t("err_generic") });
-        return;
-      }
-    } catch {
-      // Server sign-up unreachable: fall back to the browser flow below.
-    }
-
-    if (createdOnServer) {
-      const { data: signed, error: signInError } = await supabase.auth.signInWithPassword({
-        email: payload.email,
-        password: payload.password,
-      });
-      setBusy(false);
-      if (signInError || !signed.user) {
-        setErrors({ form: t("account_ready_login") });
-        return;
-      }
-      void navigate({ to: "/dashboard", replace: true });
-      return;
-    }
-
     const { data, error } = await supabase.auth.signUp({
       email: payload.email,
       password: payload.password,

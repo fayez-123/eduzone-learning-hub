@@ -31,7 +31,8 @@ const PAYMENTS: { value: string; key: TKey }[] = [
 type AdminBooking = Booking & { courses: { slug: string; title_ar: string; title_en: string } | null };
 
 function csvCell(value: unknown): string {
-  const text = value == null ? "" : String(value);
+  let text = value == null ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
