@@ -31,7 +31,7 @@ function BrandMark({ size, className }: { size: number; className?: string }) {
     />
   );
 }
-const MAX_VISIBLE_MS = 7000;
+const MAX_VISIBLE_MS = 2500;
 
 /** Full-screen brand splash shown while the app boots and the session loads. */
 export function SplashScreen() {

@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AdminSetupRouteImport } from './routes/admin-setup'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -20,13 +19,10 @@ import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
-import { Route as ApiSetupAdminRouteImport } from './routes/api/setup/admin'
-import { Route as ApiSetupMigrateRouteImport } from './routes/api/setup/migrate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,11 +37,6 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminSetupRoute = AdminSetupRouteImport.update({
-  id: '/admin-setup',
-  path: '/admin-setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -83,11 +74,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SkillsRoute = SkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -108,22 +94,11 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
   path: '/courses/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSetupAdminRoute = ApiSetupAdminRouteImport.update({
-  id: '/api/setup/admin',
-  path: '/api/setup/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSetupMigrateRoute = ApiSetupMigrateRouteImport.update({
-  id: '/api/setup/migrate',
-  path: '/api/setup/migrate',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/admin-setup': typeof AdminSetupRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -131,19 +106,15 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
-  '/api/setup/admin': typeof ApiSetupAdminRoute
-  '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/admin-setup': typeof AdminSetupRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -151,20 +122,16 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses': typeof CoursesIndexRoute
-  '/api/setup/admin': typeof ApiSetupAdminRoute
-  '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
-  '/admin-setup': typeof AdminSetupRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -172,13 +139,10 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
-  '/api/setup/admin': typeof ApiSetupAdminRoute
-  '/api/setup/migrate': typeof ApiSetupMigrateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -186,7 +150,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
-    | '/admin-setup'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -194,19 +157,15 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
     | '/courses/'
-    | '/api/setup/admin'
-    | '/api/setup/migrate'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/admin'
-    | '/admin-setup'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -214,19 +173,15 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
     | '/courses'
-    | '/api/setup/admin'
-    | '/api/setup/migrate'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
-    | '/admin-setup'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -234,20 +189,16 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
     | '/courses/'
-    | '/api/setup/admin'
-    | '/api/setup/migrate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
-  AdminSetupRoute: typeof AdminSetupRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -255,13 +206,10 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OffersRoute: typeof OffersRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  SignupRoute: typeof SignupRoute
   SkillsRoute: typeof SkillsRoute
   TechnologyRoute: typeof TechnologyRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
-  ApiSetupAdminRoute: typeof ApiSetupAdminRoute
-  ApiSetupMigrateRoute: typeof ApiSetupMigrateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -285,13 +233,6 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin-setup': {
-      id: '/admin-setup'
-      path: '/admin-setup'
-      fullPath: '/admin-setup'
-      preLoaderRoute: typeof AdminSetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -343,13 +284,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/skills': {
       id: '/skills'
       path: '/skills'
@@ -378,20 +312,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/setup/admin': {
-      id: '/api/setup/admin'
-      path: '/api/setup/admin'
-      fullPath: '/api/setup/admin'
-      preLoaderRoute: typeof ApiSetupAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/setup/migrate': {
-      id: '/api/setup/migrate'
-      path: '/api/setup/migrate'
-      fullPath: '/api/setup/migrate'
-      preLoaderRoute: typeof ApiSetupMigrateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -399,7 +319,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
-  AdminSetupRoute: AdminSetupRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
@@ -407,13 +326,10 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OffersRoute: OffersRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  SignupRoute: SignupRoute,
   SkillsRoute: SkillsRoute,
   TechnologyRoute: TechnologyRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   CoursesIndexRoute: CoursesIndexRoute,
-  ApiSetupAdminRoute: ApiSetupAdminRoute,
-  ApiSetupMigrateRoute: ApiSetupMigrateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

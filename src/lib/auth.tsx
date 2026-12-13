@@ -14,8 +14,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const load = async (u: User | null) => {
       setUser(u);
       if (u) {
-        const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.id);
-        setIsAdmin(!!data?.some((r) => r.role === "admin"));
+        const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", u.id);
+        // A failed read is not proof of anything: never sign anyone out on it,
+        // so a hiccup can never lock the admin out of her own panel.
+        if (error) {
+          setLoading(false);
+          return;
+        }
+        const admin = !!data?.some((r) => r.role === "admin");
+        setIsAdmin(admin);
+        // Visitors have no accounts: any session that is not the admin's is a
+        // leftover, so drop it here instead of letting it linger on the site.
+        if (!admin) {
+          await supabase.auth.signOut();
+          setUser(null);
+        }
       } else setIsAdmin(false);
       setLoading(false);
     };

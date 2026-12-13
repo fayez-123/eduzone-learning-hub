@@ -61,6 +61,7 @@ export function Footer() {
       <div className="border-t py-5 text-center text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} EduZone Academy · {t("rights")}</p>
         <p className="mt-1.5">{t("credit")}</p>
+        <p className="mt-2"><Link to="/login" className="text-muted-foreground/70 hover:text-primary">{t("admin_login")}</Link></p>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Menu, Moon, Sun, Languages, LayoutDashboard, ShieldCheck, LogOut } from "lucide-react";
+import { Menu, Moon, Sun, Languages, ShieldCheck, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useLang, type TKey } from "@/lib/i18n";
@@ -43,7 +43,7 @@ export function useSignOut() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/login", replace: true });
+    navigate({ to: "/", replace: true });
   };
 }
 
@@ -73,18 +73,13 @@ export function Navbar() {
         <div className="flex items-center gap-1">
           <Toggles />
           <div className="hidden md:flex items-center gap-2 ms-2">
-            {user ? (
+            {/* Visitors have no account: the only signed-in user is the academy admin. */}
+            {user && isAdmin ? (
               <>
-                {isAdmin && <Button asChild variant="outline" size="sm"><Link to="/admin" search={{ s: "overview" }}><ShieldCheck className="h-4 w-4" />{t("nav_admin")}</Link></Button>}
-                <Button asChild size="sm" className="bg-gradient-gold text-primary-foreground"><Link to="/dashboard" search={{ tab: "overview" }}><LayoutDashboard className="h-4 w-4" />{t("nav_dashboard")}</Link></Button>
+                <Button asChild variant="outline" size="sm"><Link to="/admin" search={{ s: "overview" }}><ShieldCheck className="h-4 w-4" />{t("nav_admin")}</Link></Button>
                 <Button variant="ghost" size="icon" onClick={signOut} aria-label={t("nav_logout")}><LogOut className="h-4 w-4" /></Button>
               </>
-            ) : (
-              <>
-                <Button asChild variant="ghost" size="sm"><Link to="/login">{t("nav_login")}</Link></Button>
-                <Button asChild size="sm" className="bg-gradient-gold text-primary-foreground shadow-elegant"><Link to="/signup">{t("nav_signup")}</Link></Button>
-              </>
-            )}
+            ) : null}
           </div>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -99,18 +94,12 @@ export function Navbar() {
                   </Link>
                 ))}
                 <div className="my-3 h-px bg-border" />
-                {user ? (
+                {user && isAdmin ? (
                   <>
-                    {isAdmin && <Link to="/admin" search={{ s: "overview" }} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_admin")}</Link>}
-                    <Link to="/dashboard" search={{ tab: "overview" }} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_dashboard")}</Link>
+                    <Link to="/admin" search={{ s: "overview" }} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_admin")}</Link>
                     <button onClick={() => { setOpen(false); void signOut(); }} className="rounded-xl px-4 py-3 text-start font-medium hover:bg-accent">{t("nav_logout")}</button>
                   </>
-                ) : (
-                  <>
-                    <Link to="/login" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-medium hover:bg-accent">{t("nav_login")}</Link>
-                    <Button asChild className="bg-gradient-gold text-primary-foreground"><Link to="/signup" onClick={() => setOpen(false)}>{t("nav_signup")}</Link></Button>
-                  </>
-                )}
+                ) : null}
               </div>
             </SheetContent>
           </Sheet>
