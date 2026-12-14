@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { CheckCircle2, Loader2, LogIn } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,7 @@ import { coursesQuery, offersQuery } from "@/lib/queries";
 import { pick, useLang, type TKey } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { GOVERNORATES } from "@/lib/governorates";
-import { savePendingBooking } from "@/lib/pending-booking";
+import { createGuestBooking } from "@/lib/guest-booking.functions";
 import { Field, NativeSelect } from "./fields";
 
 const phoneRe = /^\+?[0-9\s-]{8,16}$/;
@@ -33,6 +32,8 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
     if (!open) return;
     setDone(false); setErrors({});
     setF({ ...empty, course_id: initialCourseId ?? "", offer_id: initialOfferId ?? "", email: user?.email ?? "" });
+    // A signed-in admin gets the academy's own profile details prefilled; guests
+    // just type their details. Nothing here is required to book.
     if (user) {
       supabase.from("profiles").select("*").eq("id", user.id).maybeSingle().then(({ data }) => {
         if (data) setF((p) => ({ ...p, student_name: p.student_name || (data.full_name ?? ""), phone: p.phone || (data.phone ?? ""), whatsapp: p.whatsapp || (data.whatsapp ?? ""), governorate: p.governorate || (data.governorate ?? ""), age: p.age || (data.age ? String(data.age) : "") }));
@@ -61,14 +62,6 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
 
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
 
-  // Guests are sent to login/signup: keep the course they picked so the dialog
-  // reopens with it once they are inside.
-  function rememberPending() {
-    const courseId = initialCourseId || f.course_id;
-    const offerId = initialOfferId || f.offer_id;
-    savePendingBooking({ ...(courseId ? { course_id: courseId } : {}), ...(offerId ? { offer_id: offerId } : {}) });
-  }
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const r = schema.safeParse(f);
@@ -81,13 +74,29 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
     setErrors({});
     setBusy(true);
     const d = r.data;
-    const { error } = await supabase.from("bookings").insert({
-      student_name: d.student_name, parent_name: d.parent_name || null, phone: d.phone, whatsapp: d.whatsapp,
-      email: d.email || null, age: Number(d.age), governorate: d.governorate, course_id: d.course_id, level: d.level,
-      schedule: d.schedule, notes: d.notes || null, offer_id: d.offer_id || null, user_id: user?.id ?? null,
+    // Guest booking: no account, no sign-in. The server writes the request with
+    // the service role so the bookings table stays closed to anonymous readers.
+    const result = await createGuestBooking({
+      data: {
+        student_name: d.student_name,
+        parent_name: d.parent_name || undefined,
+        phone: d.phone,
+        whatsapp: d.whatsapp,
+        email: d.email || undefined,
+        age: Number(d.age),
+        governorate: d.governorate,
+        course_id: d.course_id,
+        level: d.level,
+        schedule: d.schedule,
+        notes: d.notes || undefined,
+        offer_id: d.offer_id || undefined,
+      },
     });
     setBusy(false);
-    if (error) { toast.error(t("err_generic")); return; }
+    if (!result.ok) {
+      toast.error(result.code === "rate_limited" ? t("err_rate_limited") : result.code === "invalid" ? t("err_generic") : t("err_generic"));
+      return;
+    }
     setDone(true);
   }
 
@@ -96,21 +105,7 @@ export function BookingDialog({ open, onOpenChange, initialCourseId, initialOffe
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[92vh] overflow-y-auto">
-        {!user ? (
-          <div className="py-10 text-center">
-            <LogIn className="mx-auto h-14 w-14 text-primary" />
-            <h3 className="mt-4 text-2xl font-bold">{t("booking_login_required")}</h3>
-            <p className="mt-2 text-muted-foreground">{t("booking_account_hint")}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              <Button asChild className="bg-gradient-gold text-primary-foreground hover:opacity-90">
-                <Link to="/login" onClick={() => { rememberPending(); onOpenChange(false); }}>{t("nav_login")}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/signup" onClick={() => { rememberPending(); onOpenChange(false); }}>{t("nav_signup")}</Link>
-              </Button>
-            </div>
-          </div>
-        ) : done ? (
+        {done ? (
           <div className="py-10 text-center">
             <CheckCircle2 className="mx-auto h-16 w-16 text-success" />
             <h3 className="mt-4 text-2xl font-bold">{t("booking_done")}</h3>

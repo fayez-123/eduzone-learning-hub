@@ -19,7 +19,6 @@ import { Route as LanguagesRouteImport } from './routes/languages'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
@@ -75,11 +74,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SkillsRoute = SkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -112,7 +106,6 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
@@ -129,7 +122,6 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
@@ -147,7 +139,6 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/offers': typeof OffersRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/signup': typeof SignupRoute
   '/skills': typeof SkillsRoute
   '/technology': typeof TechnologyRoute
   '/courses/$slug': typeof CoursesSlugRoute
@@ -166,7 +157,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
@@ -183,7 +173,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
@@ -200,7 +189,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/offers'
     | '/reset-password'
-    | '/signup'
     | '/skills'
     | '/technology'
     | '/courses/$slug'
@@ -218,7 +206,6 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OffersRoute: typeof OffersRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  SignupRoute: typeof SignupRoute
   SkillsRoute: typeof SkillsRoute
   TechnologyRoute: typeof TechnologyRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
@@ -297,13 +284,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/skills': {
       id: '/skills'
       path: '/skills'
@@ -346,7 +326,6 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OffersRoute: OffersRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  SignupRoute: SignupRoute,
   SkillsRoute: SkillsRoute,
   TechnologyRoute: TechnologyRoute,
   CoursesSlugRoute: CoursesSlugRoute,

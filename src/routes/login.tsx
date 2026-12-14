@@ -7,14 +7,15 @@ import { Field } from "@/components/site/fields";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/integrations/supabase/client";
+import { adminSignIn } from "@/lib/admin-auth.functions";
 import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول | EduZone Academy" },
-      { name: "description", content: "سجل دخولك في EduZone Academy لمتابعة حجوزاتك وكورساتك." },
+      { title: "دخول الإدارة | EduZone Academy" },
+      { name: "description", content: "صفحة دخول إدارة أكاديمية EduZone." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -33,34 +34,42 @@ function LoginPage() {
   const [resent, setResent] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) void navigate({ to: "/dashboard", replace: true });
+    // Only the academy admin has a usable session on this site.
+    if (!loading && user) void navigate({ to: "/admin", replace: true });
   }, [loading, user, navigate]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setResent(false);
+    setNeedsConfirm(false);
     if (!email.trim()) return setError(t("required"));
     if (!password) return setError(t("required"));
     setBusy(true);
-    const { data, error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (signInError || !data.user) {
+    // The password is checked on the server and a session comes back only for an
+    // admin account: nothing else ever gets a session in this browser.
+    const result = await adminSignIn({ data: { email: email.trim(), password } });
+    if (!result.ok) {
       setBusy(false);
-      const code = (signInError as { code?: string } | null)?.code ?? "";
-      const message = (signInError?.message ?? "").toLowerCase();
-      if (code === "email_not_confirmed" || message.includes("email not confirmed")) {
+      if (result.code === "not_confirmed") {
         setNeedsConfirm(true);
         setError(t("err_email_not_confirmed"));
         return;
       }
-      setNeedsConfirm(false);
-      setError(t("invalid_login"));
-      return;
+      if (result.code === "not_admin") return setError(t("admin_only"));
+      if (result.code === "no_admin") return setError(t("admin_none"));
+      if (result.code === "not_configured") return setError(t("admin_not_configured"));
+      if (result.code === "rate_limited") return setError(t("err_rate_limited"));
+      if (result.code === "unavailable") return setError(t("err_generic"));
+      return setError(t("invalid_login"));
     }
-    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id);
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: result.access_token,
+      refresh_token: result.refresh_token,
+    });
     setBusy(false);
-    const admin = !!roles?.some((r) => r.role === "admin");
-    void navigate({ to: admin ? "/admin" : "/dashboard", replace: true });
+    if (sessionError) return setError(t("err_generic"));
+    void navigate({ to: "/admin", replace: true });
   }
 
   async function resendConfirmation() {
@@ -83,14 +92,7 @@ function LoginPage() {
     <AuthShell
       title={t("auth_login_title")}
       subtitle={t("auth_sub")}
-      footer={
-        <>
-          {t("no_account")}{" "}
-          <Link to="/signup" className="font-semibold text-primary hover:underline">
-            {t("signup")}
-          </Link>
-        </>
-      }
+      footer={<span className="text-xs leading-relaxed">{t("admin_login_note")}</span>}
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
         <Field label={t("email")} required>

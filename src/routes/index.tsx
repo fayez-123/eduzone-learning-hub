@@ -11,6 +11,7 @@ import { Reveal, SectionTitle, WordsReveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { CourseCard, CourseCardSkeleton } from "@/components/site/CourseCard";
 import { OfferCard } from "@/components/site/OfferCard";
+import { useBooking } from "@/lib/booking";
 import logo from "@/assets/eduzone-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -41,6 +42,7 @@ const FLOATERS = [
 
 function Hero() {
   const { t, lang } = useLang();
+  const { openBooking } = useBooking();
   const { data: s } = useSuspenseQuery(settingsQuery);
   const banner = pick(s, "banner", lang);
   const { scrollY } = useScroll();
@@ -80,8 +82,8 @@ function Hero() {
             <Button asChild size="lg" className="h-12 rounded-full bg-gradient-gold px-7 text-primary-foreground shadow-elegant hover:opacity-90">
               <Link to="/courses">{t("cta_explore")} <Arrow className="h-4 w-4" /></Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-7 glass">
-              <Link to="/signup">{t("cta_join")}</Link>
+            <Button size="lg" variant="outline" onClick={() => openBooking()} className="h-12 rounded-full px-7 glass">
+              {t("cta_join")}
             </Button>
           </motion.div>
         </div>
@@ -269,6 +271,7 @@ function Testimonials() {
 
 function FinalCta() {
   const { t, lang } = useLang();
+  const { openBooking } = useBooking();
   const { data: s } = useSuspenseQuery(settingsQuery);
   return (
     <section className="container mx-auto px-4">
@@ -277,8 +280,8 @@ function FinalCta() {
         <div className="relative">
           <h2 className="text-3xl font-extrabold md:text-5xl">{pick(s, "cta1", lang) || t("final_title")}</h2>
           <p className="mx-auto mt-4 max-w-xl opacity-80">{pick(s, "cta2", lang) || t("final_sub")}</p>
-          <Button asChild size="lg" className="mt-8 h-12 rounded-full bg-ink px-8 text-ink-foreground hover:bg-ink/90">
-            <Link to="/signup">{t("final_cta")}</Link>
+          <Button size="lg" onClick={() => openBooking()} className="mt-8 h-12 rounded-full bg-ink px-8 text-ink-foreground hover:bg-ink/90">
+            {t("final_cta")}
           </Button>
         </div>
       </Reveal>
